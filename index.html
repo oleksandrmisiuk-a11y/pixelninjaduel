@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pixel Ninja Duel 2</title>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}</style>
+<style id="landing-page-styles">
+  :root{--lp-bg:#080e13;--lp-panel:#101a21;--lp-line:rgba(226,245,246,.11);--lp-text:#edf5f3;--lp-muted:#9aabb1;--lp-accent:#5eead4;--lp-warm:#ff8b78}
+  body{overflow-x:hidden;overflow-y:auto;background:var(--lp-bg);color:var(--lp-text)}
+  .landing{position:relative;z-index:100;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 77% 17%,rgba(38,133,125,.14),transparent 31%),radial-gradient(ellipse at 8% 65%,rgba(33,80,92,.13),transparent 34%),var(--lp-bg);color:var(--lp-text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:normal;user-select:text}
+  .landing *{box-sizing:border-box}
+  .landing a{color:inherit;text-decoration:none}
+  .lp-wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}
+  .lp-header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(226,245,246,.07);position:relative;z-index:2}
+  .lp-brand{display:inline-flex;align-items:center;gap:11px;font-size:13px;font-weight:800;letter-spacing:.15em}
+  .lp-mark{width:34px;height:34px;border:1px solid rgba(94,234,212,.45);border-radius:10px;display:grid;place-items:center;background:rgba(94,234,212,.08);color:var(--lp-accent)}
+  .lp-mark svg{width:20px;height:20px}
+  .lp-nav{display:flex;align-items:center;gap:31px;color:#a9b8bd;font-size:12px;font-weight:600}
+  .lp-nav a{transition:color .18s ease}.lp-nav a:hover{color:var(--lp-accent)}
+  .lp-nav .lp-nav-cta{color:var(--lp-text);border:1px solid rgba(226,245,246,.18);border-radius:999px;padding:11px 17px}
+  .lp-nav .lp-nav-cta:hover{background:var(--lp-accent);border-color:var(--lp-accent);color:#06201e}
+  .lp-hero{display:grid;grid-template-columns:1fr .94fr;align-items:center;gap:54px;min-height:680px;padding:66px 0 78px;position:relative}
+  .lp-copy{position:relative;z-index:1;max-width:570px}
+  .lp-kicker{display:inline-flex;align-items:center;gap:10px;color:var(--lp-accent);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:25px}
+  .lp-kicker:before{content:"";width:22px;height:1px;background:var(--lp-accent)}
+  .lp-title{margin:0;font-size:clamp(50px,6.8vw,86px);line-height:.98;letter-spacing:-.075em;font-weight:800}
+  .lp-title span{color:var(--lp-accent)}
+  .lp-lede{max-width:475px;color:#a8b8bd;font-size:16px;line-height:1.8;margin:27px 0 0}
+  .lp-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:34px}
+  .lp-button{border:1px solid transparent;border-radius:999px;padding:15px 22px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font:700 13px ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease;color:var(--lp-text)}
+  .lp-button:hover{transform:translateY(-2px)}
+  .lp-button-primary{background:var(--lp-accent);color:#05221e;box-shadow:0 8px 30px rgba(94,234,212,.12)}
+  .lp-button-primary:hover{background:#8af5e5}
+  .lp-button-secondary{background:rgba(255,255,255,.035);border-color:rgba(226,245,246,.15)}
+  .lp-button-secondary:hover{border-color:rgba(94,234,212,.55);background:rgba(94,234,212,.06)}
+  .lp-button svg{width:15px;height:15px}
+  .lp-meta{display:flex;gap:24px;align-items:center;margin-top:47px;padding-top:23px;border-top:1px solid rgba(226,245,246,.09);max-width:470px}
+  .lp-stat strong{display:block;font-size:22px;letter-spacing:-.04em;font-weight:750}
+  .lp-stat span{display:block;color:#84979e;font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin-top:5px}
+  .lp-stat-sep{height:34px;width:1px;background:rgba(226,245,246,.12)}
+  .lp-art{position:relative;min-width:0}
+  .lp-scene{height:492px;width:100%;position:relative;overflow:hidden;border:1px solid rgba(226,245,246,.12);border-radius:24px;background:linear-gradient(145deg,#142b31 0%,#0c1b21 53%,#0b141a 100%);box-shadow:0 35px 100px rgba(0,0,0,.28)}
+  .lp-scene:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(207,246,239,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(207,246,239,.045) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+  .lp-scene-glow{position:absolute;width:330px;height:330px;border-radius:50%;background:rgba(42,193,172,.17);filter:blur(65px);right:4%;top:4%}
+  .lp-scene-label{position:absolute;left:25px;top:24px;color:#9bb5b7;font-size:9px;letter-spacing:.19em;font-weight:700}
+  .lp-scene-index{position:absolute;right:24px;top:22px;color:#6f898e;font-size:10px;letter-spacing:.12em}
+  .lp-moon{position:absolute;right:16%;top:16%;width:73px;height:73px;border-radius:50%;background:linear-gradient(145deg,#d5fff0,#72b9aa);box-shadow:0 0 70px rgba(94,234,212,.24);opacity:.88}
+  .lp-mountain{position:absolute;left:-7%;right:-7%;bottom:16%;height:55%;clip-path:polygon(0 100%,0 55%,13% 33%,22% 59%,37% 14%,50% 54%,64% 24%,80% 56%,91% 35%,100% 58%,100% 100%);background:linear-gradient(130deg,#173d3c,#102a30 60%,#1d4744);border-top:1px solid rgba(94,234,212,.16)}
+  .lp-ground{position:absolute;left:-10%;right:-10%;bottom:-22%;height:58%;transform:perspective(300px) rotateX(54deg);transform-origin:top;background:repeating-linear-gradient(0deg,rgba(94,234,212,.14) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(94,234,212,.11) 0 1px,transparent 1px 34px);background-color:#10242a}
+  .lp-platform{position:absolute;left:50%;bottom:17%;width:47%;height:17%;transform:translateX(-50%) skewY(-8deg);border:1px solid rgba(114,239,216,.42);background:linear-gradient(135deg,rgba(40,105,97,.55),rgba(11,29,35,.92));box-shadow:0 19px 50px #030a0d;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%)}
+  .lp-platform:after{content:"";position:absolute;inset:12px;border:1px solid rgba(94,234,212,.18)}
+  .lp-ninja{position:absolute;left:50%;bottom:27%;width:122px;height:190px;transform:translateX(-50%);filter:drop-shadow(0 0 24px rgba(94,234,212,.22))}
+  .lp-ninja .lp-head{position:absolute;left:37px;top:4px;width:48px;height:43px;background:#10191e;border:1px solid #466e6a;border-radius:45% 45% 38% 38%}
+  .lp-ninja .lp-mask{position:absolute;left:39px;top:22px;width:45px;height:10px;background:#d8fff2;clip-path:polygon(0 20%,100% 20%,88% 100%,12% 100%);box-shadow:0 0 10px #a8ffdf}
+  .lp-ninja .lp-body{position:absolute;left:23px;top:47px;width:77px;height:84px;background:linear-gradient(110deg,#1e3037,#0b1217 65%);clip-path:polygon(24% 0,77% 0,100% 100%,0 100%);border-top:2px solid #4d7773}
+  .lp-ninja .lp-scarf{position:absolute;left:63px;top:49px;width:74px;height:15px;background:#df6f65;transform:rotate(-13deg);clip-path:polygon(0 0,100% 8%,78% 100%,0 78%)}
+  .lp-ninja .lp-leg{position:absolute;top:119px;width:27px;height:65px;background:#10191e;border:1px solid #36524f;transform-origin:top}
+  .lp-ninja .lp-leg.left{left:32px;transform:rotate(8deg)}.lp-ninja .lp-leg.right{left:64px;transform:rotate(-13deg)}
+  .lp-ninja .lp-blade{position:absolute;right:-20px;top:77px;width:7px;height:93px;border-radius:9px;background:linear-gradient(#d9fff4,#6fc6b4);transform:rotate(28deg);box-shadow:0 0 14px rgba(94,234,212,.45)}
+  .lp-pixel{position:absolute;width:8px;height:8px;background:#5eead4;box-shadow:0 0 20px rgba(94,234,212,.5)}
+  .lp-pixel.p1{left:16%;top:45%}.lp-pixel.p2{right:15%;top:52%;width:5px;height:5px;background:#ff8b78}.lp-pixel.p3{right:25%;bottom:24%;width:4px;height:4px}
+  .lp-scene-foot{position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;align-items:center;color:#8da4a7;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+  .lp-scene-foot strong{color:#d7f6ec;font-size:10px}
+  .lp-float{position:absolute;right:-20px;bottom:54px;padding:14px 16px;border:1px solid rgba(226,245,246,.14);border-radius:13px;background:rgba(9,20,25,.92);box-shadow:0 15px 40px rgba(0,0,0,.25);backdrop-filter:blur(12px)}
+  .lp-float small{display:block;color:#82999e;font-size:9px;letter-spacing:.14em;text-transform:uppercase}.lp-float strong{display:block;margin-top:5px;font-size:12px;letter-spacing:.02em}
+  .lp-section{padding:94px 0;border-top:1px solid rgba(226,245,246,.07)}
+  .lp-section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:32px}
+  .lp-eyebrow{color:var(--lp-accent);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+  .lp-h2{font-size:clamp(29px,4vw,43px);line-height:1.08;letter-spacing:-.055em;margin:12px 0 0;font-weight:750}
+  .lp-section-note{max-width:330px;color:#8fa2a8;font-size:13px;line-height:1.7;margin:0}
+  .lp-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .lp-feature{min-height:190px;padding:25px;border:1px solid var(--lp-line);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));transition:transform .2s ease,border-color .2s ease}
+  .lp-feature:hover{transform:translateY(-4px);border-color:rgba(94,234,212,.35)}
+  .lp-feature-icon{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(94,234,212,.23);background:rgba(94,234,212,.07);border-radius:11px;color:var(--lp-accent)}
+  .lp-feature-icon svg{width:18px;height:18px}
+  .lp-feature h3{font-size:16px;margin:21px 0 8px;letter-spacing:-.02em}
+  .lp-feature p{margin:0;color:#91a2a8;font-size:12px;line-height:1.7}
+  .lp-arena-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .lp-arena{min-height:140px;padding:17px;border:1px solid var(--lp-line);border-radius:15px;background:#0d171d;position:relative;overflow:hidden}
+  .lp-arena:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-35px;bottom:-54px;background:var(--arena-glow);filter:blur(30px);opacity:.38}
+  .lp-arena .lp-arena-icon{font-size:20px}.lp-arena h3{position:relative;z-index:1;font-size:12px;letter-spacing:.03em;margin:16px 0 0}.lp-arena span{display:block;position:relative;z-index:1;margin-top:6px;color:#7f969c;font-size:9px;letter-spacing:.11em;text-transform:uppercase}
+  .lp-controls{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:27px;border:1px solid var(--lp-line);border-radius:18px;background:linear-gradient(110deg,rgba(94,234,212,.07),rgba(255,255,255,.015))}
+  .lp-controls h2{font-size:20px;margin:0;letter-spacing:-.04em}.lp-controls p{margin:7px 0 0;color:#91a2a8;font-size:12px}
+  .lp-keys{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+  .lp-key{min-width:34px;text-align:center;padding:9px 10px;border:1px solid rgba(226,245,246,.15);border-radius:8px;background:rgba(5,12,16,.5);color:#d3e5e2;font:700 10px ui-monospace,monospace}
+  .lp-footer{padding:26px 0 35px;border-top:1px solid rgba(226,245,246,.07);display:flex;align-items:center;justify-content:space-between;color:#6f858c;font-size:10px;letter-spacing:.08em}
+  .lp-footer .lp-brand{font-size:10px;color:#a8b8bd}
+  @media(max-width:900px){.lp-hero{gap:28px;min-height:620px}.lp-scene{height:420px}.lp-float{right:-8px}.lp-arena-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:700px){.lp-wrap{width:min(100% - 34px,560px)}.lp-header{height:70px}.lp-nav{gap:13px}.lp-nav a:not(.lp-nav-cta){display:none}.lp-nav .lp-nav-cta{padding:10px 14px}.lp-hero{grid-template-columns:1fr;gap:38px;padding:70px 0 58px;min-height:auto}.lp-copy{max-width:100%}.lp-title{font-size:clamp(51px,13vw,75px)}.lp-lede{font-size:14px}.lp-meta{margin-top:36px}.lp-art{max-width:520px;width:100%;margin:0 auto}.lp-scene{height:390px}.lp-float{right:8px;bottom:30px}.lp-section{padding:68px 0}.lp-section-head{display:block}.lp-section-note{margin-top:15px}.lp-feature-grid{grid-template-columns:1fr}.lp-feature{min-height:0}.lp-arena-grid{grid-template-columns:repeat(2,1fr)}.lp-controls{display:block}.lp-keys{justify-content:flex-start;margin-top:20px}.lp-footer{gap:15px;flex-wrap:wrap}}
+  @media(max-width:390px){.lp-brand{font-size:11px}.lp-mark{width:31px;height:31px}.lp-scene{height:330px}.lp-stat strong{font-size:19px}.lp-meta{gap:16px}.lp-arena-grid{gap:8px}.lp-arena{padding:14px;min-height:125px}}
+  @media(prefers-reduced-motion:reduce){.landing *{scroll-behavior:auto!important;transition:none!important}}
+  html{scroll-behavior:smooth}
+</style>
+
+</head>
+<body>
+
+<main class="landing" id="landing">
+  <div class="lp-wrap">
+    <header class="lp-header">
+      <a class="lp-brand" href="#top" aria-label="Pixel Ninja Duel 2 home">
+        <span class="lp-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.5"/><path d="m7 9 5 2.5L17 9M12 11.5V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m8 6 4 2 4-2" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        <span>PIXEL NINJA <span style="color:#5eead4">DUEL 2</span></span>
+      </a>
+      <nav class="lp-nav" aria-label="Main navigation">
+        <a href="#features">FEATURES</a><a href="#arenas">ARENAS</a><a href="#controls">CONTROLS</a>
+        <a class="lp-nav-cta" href="./game.html">PLAY GAME <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <section class="lp-hero" id="top">
+      <div class="lp-copy">
+        <div class="lp-kicker">A pixel-world combat experience</div>
+        <h1 class="lp-title">ENTER<br>THE <span>DUEL.</span></h1>
+        <p class="lp-lede">Five arenas. Relentless rivals. One shot at becoming the ultimate ninja. Master your movement, choose your loadout, and fight your way to the top.</p>
+        <div class="lp-actions">
+          <a class="lp-button lp-button-primary" href="./game.html">PLAY NOW <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="lp-button lp-button-secondary" href="#features">DISCOVER THE GAME</a>
+        </div>
+        <div class="lp-meta" aria-label="Game highlights">
+          <div class="lp-stat"><strong>05</strong><span>Unique arenas</span></div><div class="lp-stat-sep"></div>
+          <div class="lp-stat"><strong>07</strong><span>Weapons</span></div><div class="lp-stat-sep"></div>
+          <div class="lp-stat"><strong>1v3</strong><span>Squad combat</span></div>
+        </div>
+      </div>
+
+      <div class="lp-art" aria-label="Stylized ninja standing in a glowing arena">
+        <div class="lp-scene">
+          <div class="lp-scene-glow"></div>
+          <div class="lp-scene-label">ARENA // 05 — NEON SHRINE</div><div class="lp-scene-index">PND_002</div>
+          <div class="lp-moon"></div><div class="lp-mountain"></div><div class="lp-ground"></div><div class="lp-platform"></div>
+          <div class="lp-ninja"><div class="lp-head"></div><div class="lp-mask"></div><div class="lp-body"></div><div class="lp-scarf"></div><div class="lp-leg left"></div><div class="lp-leg right"></div><div class="lp-blade"></div></div>
+          <i class="lp-pixel p1"></i><i class="lp-pixel p2"></i><i class="lp-pixel p3"></i>
+          <div class="lp-scene-foot"><span>READY FOR COMBAT</span><strong>PRESS START <span style="color:#5eead4">→</span></strong></div>
+        </div>
+        <div class="lp-float"><small>YOUR NEXT CHALLENGE</small><strong>THE SHADOW SQUAD</strong></div>
+      </div>
+    </section>
+
+    <section class="lp-section" id="features">
+      <div class="lp-section-head"><div><div class="lp-eyebrow">Built for the fight</div><h2 class="lp-h2">Every round is a new challenge.</h2></div><p class="lp-section-note">Learn the arena, read your opponents, and make every move count. Victory goes to the player who adapts.</p></div>
+      <div class="lp-feature-grid">
+        <article class="lp-feature"><div class="lp-feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.5"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Outplay the squad</h3><p>Face opponents with different strengths, tactics, and special abilities. No two fights need to feel the same.</p></article>
+        <article class="lp-feature"><div class="lp-feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16M7 4v8m10-8v8M5 16h14v4H5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 16 2-4h2l2 4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div><h3>Build your loadout</h3><p>Earn cash between rounds and choose the weapon that suits your style, from precise shots to rapid fire.</p></article>
+        <article class="lp-feature"><div class="lp-feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 18 6-7 4 4 8-10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5h6v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Rise through five worlds</h3><p>Take on new environments and tougher enemies as you progress from the forest to the Neon Shrine.</p></article>
+      </div>
+    </section>
+
+    <section class="lp-section" id="arenas">
+      <div class="lp-section-head"><div><div class="lp-eyebrow">Choose your battleground</div><h2 class="lp-h2">Five worlds. Five ways to fight.</h2></div><p class="lp-section-note">Each arena brings a new look, a new atmosphere, and a squad that will test your skills.</p></div>
+      <div class="lp-arena-grid">
+        <article class="lp-arena" style="--arena-glow:#5b9c65"><div class="lp-arena-icon">🌲</div><h3>FOREST</h3><span>Where it begins</span></article>
+        <article class="lp-arena" style="--arena-glow:#8174d9"><div class="lp-arena-icon">🌙</div><h3>MOON TEMPLE</h3><span>Shadows ahead</span></article>
+        <article class="lp-arena" style="--arena-glow:#7acbe8"><div class="lp-arena-icon">🧊</div><h3>ICE CAVERN</h3><span>Keep your focus</span></article>
+        <article class="lp-arena" style="--arena-glow:#fb7847"><div class="lp-arena-icon">🌋</div><h3>LAVA DOJO</h3><span>Into the heat</span></article>
+        <article class="lp-arena" style="--arena-glow:#d84bd4"><div class="lp-arena-icon">⚡</div><h3>NEON SHRINE</h3><span>Final test</span></article>
+      </div>
+    </section>
+
+    <section class="lp-section" id="controls">
+      <div class="lp-controls"><div><h2>Ready when you are.</h2><p>Best played with a keyboard and mouse. Learn the basics, then find your rhythm.</p></div><div class="lp-keys" aria-label="Keyboard controls"><span class="lp-key">W A S D</span><span class="lp-key">MOUSE</span><span class="lp-key">SHIFT</span><span class="lp-key">SPACE</span><span class="lp-key">R</span><span class="lp-key">1 / 2 / 3</span></div></div>
+    </section>
+    <footer class="lp-footer"><a class="lp-brand" href="#top">PIXEL NINJA DUEL 2</a><span>FIND YOUR EDGE. WIN THE DUEL.</span><a href="./game.html">BACK TO THE FIGHT ↑</a></footer>
+  </div>
+</main>
+
+
+</body>
+</html>
